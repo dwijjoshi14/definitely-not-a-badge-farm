@@ -20,11 +20,32 @@ Print three jokes:
 python3 joke.py --number 3
 ```
 
+Get the same joke twice by fixing the seed:
+
+```sh
+python3 joke.py --seed 7
+```
+
 See the whole list:
 
 ```sh
 python3 joke.py --list
 ```
+
+Print the version:
+
+```sh
+python3 joke.py --version
+```
+
+## Flags
+
+| Flag | What it does |
+| --- | --- |
+| `-n`, `--number N` | Print N jokes. Default is 1. |
+| `-l`, `--list` | List every joke with its line number. |
+| `-s`, `--seed N` | Seed the picker. The same seed gives the same joke. |
+| `-v`, `--version` | Print the version and exit. |
 
 ## Add a joke
 
