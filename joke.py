@@ -17,7 +17,7 @@ def load_jokes(path=JOKES_PATH):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def main(argv=None):
+def make_parser():
     parser = argparse.ArgumentParser(
         prog="joke-cli",
         description="Print a random bad joke. That is the whole program.",
@@ -35,7 +35,17 @@ def main(argv=None):
         action="store_true",
         help="list every joke with its line number, then exit",
     )
-    args = parser.parse_args(argv)
+    parser.add_argument(
+        "-s",
+        "--seed",
+        type=int,
+        help="seed the picker so the same seed gives the same joke",
+    )
+    return parser
+
+
+def main(argv=None):
+    args = make_parser().parse_args(argv)
 
     jokes = load_jokes()
 
@@ -48,9 +58,10 @@ def main(argv=None):
             print(f"{number:>3}. {joke}")
         return 0
 
+    picker = random.Random(args.seed)
     wanted = max(1, args.number)
     for _ in range(min(wanted, len(jokes))):
-        print(random.choice(jokes))
+        print(picker.choice(jokes))
     return 0
 
 
