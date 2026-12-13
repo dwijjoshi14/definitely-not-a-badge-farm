@@ -9,6 +9,7 @@ import json
 import random
 from pathlib import Path
 
+VERSION = "1.0.0"
 JOKES_PATH = Path(__file__).with_name("jokes.json")
 
 
@@ -40,6 +41,13 @@ def make_parser():
         "--seed",
         type=int,
         help="seed the picker so the same seed gives the same joke",
+    )
+    parser.add_argument(
+        "-v",
+        "--version",
+        action="version",
+        version=f"%(prog)s {VERSION}",
+        help="print the version and exit",
     )
     return parser
 
